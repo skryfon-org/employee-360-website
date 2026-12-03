@@ -1,0 +1,59 @@
+---
+// Font family is provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: #0f766e;
+    --aw-color-secondary: #115e59;
+    --aw-color-accent: #14b8a6;
+    --aw-color-link: #0f766e;
+    --aw-color-button-primary: #14b8a6;
+
+    --aw-color-text-heading: #0f172a;
+    --aw-color-text-default: #0f172a;
+    --aw-color-text-muted: #475569;
+    --aw-color-bg-page: #f8fafc;
+    --aw-color-bg-page-dark: #020617;
+    --aw-color-surface: #ffffff;
+    --aw-color-surface-elevated: #f1f5f9;
+    --aw-color-border: #e2e8f0;
+
+    ::selection {
+      background-color: #99f6e4;
+      color: #020617;
+    }
+  }
+
+  .dark {
+    --aw-font-sans: var(--font-inter);
+    --aw-font-serif: var(--font-inter);
+    --aw-font-heading: var(--font-inter);
+
+    --aw-color-primary: #14b8a6;
+    --aw-color-secondary: #0d9488;
+    --aw-color-accent: #14b8a6;
+    --aw-color-link: #2dd4bf;
+    --aw-color-button-primary: #14b8a6;
+
+    --aw-color-text-heading: #f8fafc;
+    --aw-color-text-default: #f8fafc;
+    --aw-color-text-muted: #94a3b8;
+    --aw-color-bg-page: #020617;
+    --aw-color-bg-page-dark: #020617;
+    --aw-color-surface: #0f172a;
+    --aw-color-surface-elevated: #1e293b;
+    --aw-color-border: #334155;
+
+    ::selection {
+      background-color: #0d9488;
+      color: #020617;
+    }
+  }
+</style>

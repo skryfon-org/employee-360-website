@@ -1,0 +1,271 @@
+---
+import PageLayout from '~/layouts/PageLayout.astro';
+import Button from '~/components/ui/Button.astro';
+import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
+
+const repositoryReadme = 'https://github.com/skryfon-org/employee-360/blob/main/README.md';
+
+const metadata = {
+  title: 'Employee360 | Open-source employee platform',
+  description:
+    'Open-source Employee360 ships onboarding, organisation management and holidays. Profiles, leave, work status, projects and dashboards are in progress.',
+  ignoreTitleTemplate: true,
+  openGraph: {
+    images: [
+      {
+        url: '~/assets/images/employee360-social-preview.jpg',
+        width: 1200,
+        height: 626,
+      },
+    ],
+  },
+  twitter: {
+    cardType: 'summary_large_image',
+    title: 'Employee360 | Open-source employee platform',
+    description:
+      'Open-source Employee360 ships onboarding, organisation management and holidays. Profiles, leave, work status, projects and dashboards are in progress.',
+  },
+};
+
+const productImages = [
+  {
+    src: '/images/employee360/admin-dashboard.png',
+    alt: 'Employee360 admin dashboard interface',
+    title: 'Admin dashboard',
+  },
+  {
+    src: '/images/employee360/employee-dashboard.png',
+    alt: 'Employee360 employee dashboard interface',
+    title: 'Employee dashboard',
+  },
+  {
+    src: '/images/employee360/employee-invitation.png',
+    alt: 'Employee360 employee invitation interface',
+    title: 'Employee invitation',
+  },
+  {
+    src: '/images/employee360/project-details.png',
+    alt: 'Employee360 project details interface',
+    title: 'Project details',
+  },
+];
+---
+
+<PageLayout metadata={metadata}>
+  <!-- 1. Hero -->
+  <section class="relative overflow-hidden">
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(20,184,166,0.13),_transparent_48%)]"
+    >
+    </div>
+    <div
+      class="relative mx-auto grid max-w-7xl items-center gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-2 lg:gap-14 lg:py-24"
+    >
+      <div class="max-w-2xl">
+        <p class="mb-4 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+          Open-source workforce platform
+        </p>
+        <h1
+          class="text-balance font-heading text-[2.5rem] font-bold leading-tight tracking-tight text-heading sm:text-5xl lg:text-[4rem]"
+        >
+          Employee operations, <span class="text-primary">in one place.</span>
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          Employee360 is an open-source, self-hostable, multi-tenant employee platform for holidays, leave, work status,
+          projects, employee profiles and onboarding.
+        </p>
+        <div class="mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
+          <Button
+            variant="primary"
+            href={repositoryReadme}
+            target="_blank"
+            class="min-h-12 justify-center px-6 text-base font-semibold"
+          >
+            Explore GitHub
+          </Button>
+          <Button
+            variant="secondary"
+            href={repositoryReadme}
+            target="_blank"
+            class="min-h-12 justify-center px-6 text-base font-semibold"
+          >
+            Get Started
+          </Button>
+        </div>
+        <p class="mt-4 text-sm text-muted">
+          Read the project overview and setup instructions in the repository README.
+        </p>
+      </div>
+      <figure
+        class="overflow-hidden rounded-2xl border border-border bg-surface p-2 shadow-xl shadow-slate-900/10 dark:shadow-black/30"
+      >
+        <img
+          src={productImages[0].src}
+          alt={productImages[0].alt}
+          width="2880"
+          height="1800"
+          fetchpriority="high"
+          decoding="async"
+          class="block h-auto w-full rounded-xl"
+        />
+        <figcaption class="px-3 pb-2 pt-3 text-sm font-medium text-muted">
+          A view of the Employee360 admin interface
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 2. Product introduction -->
+  <section id="product" class="scroll-mt-20 border-y border-border bg-surface">
+    <div class="mx-auto max-w-4xl px-4 py-14 text-center sm:px-6 md:py-20">
+      <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary">The platform</p>
+      <h2 class="mt-3 text-balance font-heading text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+        A shared foundation for employee operations
+      </h2>
+      <p class="mx-auto mt-5 max-w-3xl text-lg leading-relaxed text-muted">
+        Employee360 brings employee administration into an open-source platform that organisations can self-host. It is
+        multi-tenant and provides a versioned REST API; the admin and employee portals are clients of that API.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Features -->
+  <Features
+    id="features"
+    tagline="Product capabilities"
+    title="What is in Employee360 today"
+    subtitle="The project is in early v0.x development. These labels reflect the current status published in the repository README."
+    columns={2}
+    items={[
+      {
+        title: 'Authentication and onboarding · Shipped',
+        description:
+          'Admin email and password login, employee one-time passcode login, password recovery, and admin invitations.',
+        icon: 'tabler:shield-check',
+      },
+      {
+        title: 'Organisation setup · Shipped',
+        description: 'Manage tenants, domains, departments, positions, roles, and organisation settings.',
+        icon: 'tabler:building-community',
+      },
+      {
+        title: 'Holiday calendar · Shipped',
+        description: 'Configure holiday categories and year-based calendars with calendar and list views.',
+        icon: 'tabler:calendar-event',
+      },
+      {
+        title: 'Additional modules · In progress',
+        description:
+          'Employee profiles, leave management, work status, projects, and dashboards are listed as in progress in the repository.',
+        icon: 'tabler:progress',
+      },
+    ]}
+  />
+
+  <!-- 4. Product showcase -->
+  <ProductShowcase images={productImages} />
+
+  <!-- 5. Benefits -->
+  <section class="border-y border-border bg-surface">
+    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Designed for ownership</p>
+        <h2 class="mt-3 text-balance font-heading text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          Choose where it runs and how you connect
+        </h2>
+      </div>
+      <div class="mt-10 grid gap-5 md:grid-cols-3">
+        <article class="rounded-xl border border-border bg-page p-6">
+          <h3 class="text-xl font-semibold text-heading">Self-hostable</h3>
+          <p class="mt-3 leading-relaxed text-muted">
+            Run Employee360 on your infrastructure with Docker Compose or rootless Podman, as documented by the project.
+          </p>
+        </article>
+        <article class="rounded-xl border border-border bg-page p-6">
+          <h3 class="text-xl font-semibold text-heading">Multi-tenant</h3>
+          <p class="mt-3 leading-relaxed text-muted">
+            The platform is designed for one deployment to serve multiple organisations, with tenant scoping handled by
+            the server.
+          </p>
+        </article>
+        <article class="rounded-xl border border-border bg-page p-6">
+          <h3 class="text-xl font-semibold text-heading">API-based</h3>
+          <p class="mt-3 leading-relaxed text-muted">
+            A versioned REST API with an OpenAPI specification sits behind the admin and employee portals.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Open-source section -->
+  <section class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
+    <div
+      class="grid items-center gap-8 rounded-2xl border border-border bg-surface p-6 sm:p-10 md:grid-cols-[1fr_auto] md:p-12"
+    >
+      <div>
+        <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Open source</p>
+        <h2 class="mt-3 text-balance font-heading text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+          Inspect the code. Run it on your terms.
+        </h2>
+        <p class="mt-4 max-w-2xl leading-relaxed text-muted">
+          Employee360 is published under the GNU Affero General Public License v3.0. The repository includes the source,
+          setup guidance, and contribution instructions.
+        </p>
+      </div>
+      <Button
+        variant="secondary"
+        href={repositoryReadme}
+        target="_blank"
+        class="min-h-12 justify-center px-6 font-semibold">Explore GitHub</Button
+      >
+    </div>
+  </section>
+
+  <!-- 7. FAQ -->
+  <FAQs
+    id="faqs"
+    tagline="FAQ"
+    title="Frequently asked questions"
+    subtitle="Answers reflect the current project README."
+    schema
+    items={[
+      {
+        title: 'What is Employee360?',
+        description:
+          'Employee360 is an open-source, self-hostable, multi-tenant employee platform. Its stated scope includes holidays, leave, work status, projects, employee profiles, and onboarding.',
+      },
+      {
+        title: 'Which parts are available now?',
+        description:
+          'The README marks authentication and onboarding, organisation management, and the holiday calendar as shipped. Employee profiles, leave management, work status, projects, and dashboards are in progress. The project is early v0.x and APIs or schemas may change between minor versions.',
+      },
+      {
+        title: 'Can I host it myself?',
+        description:
+          'Yes. The project documents self-hosting with Docker Compose or rootless Podman. See the README and linked self-hosting guide for setup details.',
+      },
+      {
+        title: 'How do I get started or contribute?',
+        description:
+          'Open the official repository README for prerequisites and setup steps. The repository also links to its contribution instructions.',
+      },
+    ]}
+  />
+
+  <!-- 8. Final CTA -->
+  <CallToAction
+    layout="banner"
+    tagline="Start with the source"
+    title="Explore Employee360 on GitHub"
+    subtitle="Read the project overview, check its current development status, and follow the setup instructions."
+    actions={[
+      { variant: 'primary', text: 'Explore GitHub', href: repositoryReadme, target: '_blank' },
+      { variant: 'secondary', text: 'Get Started', href: repositoryReadme, target: '_blank' },
+    ]}
+  />
+</PageLayout>

@@ -1,0 +1,104 @@
+---
+import { Icon } from 'astro-icon/components';
+import { SITE } from 'astrowind:config';
+import { getHomePermalink } from '~/utils/permalinks';
+
+interface Link {
+  text?: string;
+  href?: string;
+  ariaLabel?: string;
+  icon?: string;
+}
+
+interface Links {
+  title?: string;
+  links: Array<Link>;
+}
+
+export interface Props {
+  links: Array<Links>;
+  secondaryLinks: Array<Link>;
+  socialLinks: Array<Link>;
+  footNote?: string;
+  theme?: string;
+}
+
+const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light' } = Astro.props;
+---
+
+<footer class:list={[{ dark: theme === 'dark' }, 'relative border-t border-border bg-page text-default not-prose']}>
+  <div class="absolute inset-0 bg-page pointer-events-none" aria-hidden="true"></div>
+  <div
+    class="relative mx-auto max-w-7xl px-4 py-6 sm:px-6 md:py-8 motion-safe:intersect-once motion-safe:intersect-quarter motion-safe:intersect-no-queue motion-safe:md:opacity-0 motion-safe:md:intersect:animate-fade"
+  >
+    <div class="grid grid-cols-1 gap-5 sm:grid-cols-[1fr_auto] sm:items-start sm:gap-8">
+      <div>
+        <a class="inline-block rounded-md font-bold text-xl text-heading hover:text-link" href={getHomePermalink()}>
+          {SITE?.name || 'Employee360'}
+        </a>
+        {
+          secondaryLinks.length > 0 && (
+            <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+              {secondaryLinks.map(({ text, href, ariaLabel }) => (
+                <li>
+                  <a class="text-muted hover:text-link hover:underline" href={href} aria-label={ariaLabel}>
+                    <Fragment set:html={text} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      {
+        links.length > 0 && (
+          <nav aria-label="Footer navigation" class="sm:justify-self-end">
+            <div class="flex flex-wrap gap-x-6 gap-y-2">
+              {links.map(({ title, links: groupLinks }) => (
+                <div class="flex flex-wrap items-baseline gap-x-4 gap-y-2">
+                  {title && <h2 class="font-semibold text-heading">{title}</h2>}
+                  {groupLinks.length > 0 && (
+                    <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+                      {groupLinks.map(({ text, href, ariaLabel }) => (
+                        <li>
+                          <a class="text-muted hover:text-link hover:underline" href={href} aria-label={ariaLabel}>
+                            <Fragment set:html={text} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+            </div>
+          </nav>
+        )
+      }
+    </div>
+
+    <div
+      class="mt-5 flex flex-row flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-3 text-sm text-muted"
+    >
+      <p>{footNote}</p>
+      {
+        socialLinks.length > 0 && (
+          <ul class="flex gap-2">
+            {socialLinks.map(({ ariaLabel, href, text, icon }) => (
+              <li>
+                <a
+                  class="inline-flex min-h-10 min-w-10 items-center justify-center gap-2 rounded-lg px-3 text-muted hover:bg-surface-elevated hover:text-link focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                  aria-label={ariaLabel}
+                  href={href}
+                >
+                  {icon && <Icon name={icon} class="h-5 w-5" aria-hidden="true" />}
+                  {text && <Fragment set:html={text} />}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+</footer>
