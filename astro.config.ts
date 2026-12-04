@@ -62,7 +62,8 @@ export default defineConfig({
       // Tags are noindex in src/config.yaml; this demo post opts out in its frontmatter.
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/$/, '') || '/';
-        return !pathname.startsWith('/tag/') && pathname !== '/markdown-elements-demo-post';
+        // `/docs` only redirects to the first docs page.
+        return !pathname.startsWith('/tag/') && pathname !== '/markdown-elements-demo-post' && pathname !== '/docs';
       },
     }),
     mdx(),

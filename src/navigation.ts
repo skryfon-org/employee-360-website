@@ -8,6 +8,7 @@ export const headerData = {
     { text: 'Features', href: getPermalink('/#features') },
     { text: 'Product', href: getPermalink('/#product') },
     { text: 'FAQ', href: getPermalink('/#faqs') },
+    { text: 'Docs', href: getPermalink('/docs/introduction') },
     { text: 'About', href: getPermalink('/about') },
   ],
   actions: [{ variant: 'primary' as const, text: 'Explore GitHub', href: repositoryReadmeUrl, target: '_blank' }],
@@ -21,7 +22,13 @@ export const footerData = {
         { text: 'Features', href: getPermalink('/#features') },
         { text: 'Product', href: getPermalink('/#product') },
         { text: 'FAQ', href: getPermalink('/#faqs') },
+        { text: 'Docs', href: getPermalink('/docs/introduction') },
         { text: 'About', href: getPermalink('/about') },
+      ],
+    },
+    {
+      title: 'Project',
+      links: [
         { text: 'Changelog', href: getPermalink('/changelog') },
         { text: 'Contributing', href: getPermalink('/contributing') },
         { text: 'Get Started', href: repositoryReadmeUrl },

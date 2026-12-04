@@ -1,0 +1,290 @@
+---
+// Decorative 3D globe: dotted continents (from Natural Earth land data), a soft
+// atmosphere, and glowing great-circle arcs with data pulses travelling between cities.
+// Plain canvas, no libraries. Non-interactive and hidden from assistive tech.
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<canvas data-globe aria-hidden="true" class:list={['pointer-events-none', className]}></canvas>
+
+<script>
+  import land from '~/data/globe-land.json';
+
+  const canvases = document.querySelectorAll<HTMLCanvasElement>('canvas[data-globe]');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const RAD = Math.PI / 180;
+
+  // Illustrative locations only.
+  const CITIES: Record<string, [number, number]> = {
+    sf: [37.8, -122.4],
+    ny: [40.7, -74],
+    sp: [-23.5, -46.6],
+    ldn: [51.5, -0.1],
+    fra: [50.1, 8.7],
+    lag: [6.5, 3.4],
+    jnb: [-26.2, 28],
+    dxb: [25.2, 55.3],
+    bom: [19.1, 72.9],
+    sin: [1.35, 103.8],
+    tyo: [35.7, 139.7],
+    syd: [-33.9, 151.2],
+  };
+  const ROUTES: [string, string][] = [
+    ['sf', 'ny'],
+    ['ny', 'ldn'],
+    ['ldn', 'dxb'],
+    ['dxb', 'bom'],
+    ['bom', 'sin'],
+    ['sin', 'syd'],
+    ['tyo', 'sf'],
+    ['fra', 'lag'],
+    ['sp', 'ny'],
+    ['jnb', 'ldn'],
+    ['sin', 'tyo'],
+    ['lag', 'jnb'],
+  ];
+
+  type V3 = [number, number, number];
+  const toVec = (lat: number, lon: number): V3 => [
+    Math.cos(lat * RAD) * Math.sin(lon * RAD),
+    Math.sin(lat * RAD),
+    Math.cos(lat * RAD) * Math.cos(lon * RAD),
+  ];
+  const dot = (a: V3, b: V3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+  /** Point on the great circle between a and b at t, lifted above the surface. */
+  const arcPoint = (a: V3, b: V3, t: number, lift: number): V3 => {
+    const omega = Math.acos(Math.min(1, Math.max(-1, dot(a, b))));
+    const so = Math.sin(omega) || 1;
+    const k1 = Math.sin((1 - t) * omega) / so;
+    const k2 = Math.sin(t * omega) / so;
+    const r = 1 + lift * Math.sin(Math.PI * t);
+    return [(a[0] * k1 + b[0] * k2) * r, (a[1] * k1 + b[1] * k2) * r, (a[2] * k1 + b[2] * k2) * r];
+  };
+
+  // Land dots as flat typed arrays (no per-frame allocation). Phones get half the dots.
+  const stride = window.innerWidth < 768 ? 2 : 1;
+  const count = Math.floor(land.length / 2 / stride);
+  const px = new Float32Array(count);
+  const py = new Float32Array(count);
+  const pz = new Float32Array(count);
+  for (let i = 0; i < count; i++) {
+    const v = toVec(land[i * stride * 2] / 10, land[i * stride * 2 + 1] / 10);
+    px[i] = v[0];
+    py[i] = v[1];
+    pz[i] = v[2];
+  }
+
+  const routes = ROUTES.map(([from, to], i) => {
+    const a = toVec(...CITIES[from]);
+    const b = toVec(...CITIES[to]);
+    const angle = Math.acos(Math.min(1, Math.max(-1, dot(a, b))));
+    return { a, b, lift: 0.08 + angle * 0.22, period: 260 + ((i * 53) % 160), offset: (i * 97) % 300 };
+  });
+  const cityList = Object.values(CITIES).map(([lat, lon]) => toVec(lat, lon));
+
+  // Reused scratch vector for rotated points.
+  const out: V3 = [0, 0, 0];
+  const BUCKETS = 5;
+
+  canvases.forEach((canvas) => {
+    const ctx = canvas.getContext('2d', { alpha: true });
+    if (!ctx) return;
+
+    let size = 0;
+    let frame = 0;
+    let raf = 0;
+    let last = 0;
+    let visible = true;
+    let rgb = '20, 184, 166';
+    let dark = false;
+    const tilt = 18 * RAD;
+    const cx = Math.cos(tilt);
+    const sx = Math.sin(tilt);
+    let spin = -20 * RAD; // starts facing the Atlantic
+
+    const readTheme = () => {
+      const css = getComputedStyle(document.documentElement);
+      const raw = css.getPropertyValue('--aw-color-primary').trim();
+      const hex = raw.match(/^#([0-9a-f]{6})$/i);
+      if (hex) {
+        const n = parseInt(hex[1], 16);
+        rgb = `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+      }
+      dark = document.documentElement.classList.contains('dark');
+    };
+
+    const resize = () => {
+      // Cap the backing store: a huge canvas at high DPR is the main cost of this effect.
+      size = canvas.clientWidth;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5, 1100 / Math.max(size, 1));
+      canvas.width = Math.round(size * dpr);
+      canvas.height = Math.round(size * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    // Rotate a unit-sphere vector into camera space (spin around Y, then tilt around X).
+    const rot = (v: V3, cy: number, sy: number): V3 => {
+      const x1 = v[0] * cy - v[2] * sy;
+      const z1 = v[0] * sy + v[2] * cy;
+      out[0] = x1;
+      out[1] = v[1] * cx - z1 * sx;
+      out[2] = v[1] * sx + z1 * cx;
+      return out;
+    };
+
+    const draw = (animate: boolean) => {
+      if (animate) {
+        frame++;
+        spin += 0.0032; // 30 fps, so twice the per-frame step keeps the same speed
+      }
+      ctx.clearRect(0, 0, size, size);
+      const c = size / 2;
+      const R = size * 0.38;
+      const cy = Math.cos(spin);
+      const sy = Math.sin(spin);
+
+      // Atmosphere glow
+      const glow = ctx.createRadialGradient(c, c, R * 0.92, c, c, R * 1.28);
+      glow.addColorStop(0, `rgba(${rgb}, ${dark ? 0.3 : 0.2})`);
+      glow.addColorStop(1, `rgba(${rgb}, 0)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(c, c, R * 1.28, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Sphere body
+      const body = ctx.createRadialGradient(c - R * 0.35, c - R * 0.4, R * 0.1, c, c, R);
+      if (dark) {
+        body.addColorStop(0, 'rgba(30, 58, 95, 0.55)');
+        body.addColorStop(1, 'rgba(6, 14, 30, 0.75)');
+      } else {
+        body.addColorStop(0, 'rgba(255, 255, 255, 0.3)');
+        body.addColorStop(1, `rgba(${rgb}, 0.06)`);
+      }
+      ctx.fillStyle = body;
+      ctx.beginPath();
+      ctx.arc(c, c, R, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = `rgba(${rgb}, 0.35)`;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      // Continents: bucket the dots by depth, then one fill per bucket (instead of one
+      // path and fill per dot). Squares are far cheaper than arcs at this size.
+      const paths: Path2D[] = [];
+      for (let b = 0; b < BUCKETS; b++) paths.push(new Path2D());
+      for (let i = 0; i < count; i++) {
+        const x1 = px[i] * cy - pz[i] * sy;
+        const z1 = px[i] * sy + pz[i] * cy;
+        const z = py[i] * sx + z1 * cx;
+        if (z <= 0) continue;
+        const y = py[i] * cx - z1 * sx;
+        const b = Math.min(BUCKETS - 1, (z * BUCKETS) | 0);
+        const d = 1.4 + z * 1.3;
+        paths[b].rect(c + x1 * R - d / 2, c - y * R - d / 2, d, d);
+      }
+      for (let b = 0; b < BUCKETS; b++) {
+        const z = (b + 0.5) / BUCKETS;
+        ctx.fillStyle = dark ? `rgba(94, 234, 212, ${0.2 + z * 0.7})` : `rgba(13, 110, 102, ${0.25 + z * 0.65})`;
+        ctx.fill(paths[b]);
+      }
+
+      // Arcs with travelling pulses
+      for (const r of routes) {
+        const steps = 36;
+        let prevX = 0;
+        let prevY = 0;
+        let prevVis = false;
+        const phase = ((frame * 2 + r.offset) % r.period) / r.period;
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const p = rot(arcPoint(r.a, r.b, t, r.lift), cy, sy);
+          const vis = p[2] > 0 || p[0] * p[0] + p[1] * p[1] > 1;
+          const x = c + p[0] * R;
+          const y = c - p[1] * R;
+          if (i > 0 && prevVis && vis) {
+            const behind = phase - t;
+            const trail = behind >= 0 && behind < 0.22 ? 1 - behind / 0.22 : 0;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.18 + trail * 0.75})`;
+            ctx.lineWidth = 0.9 + trail * 1.6;
+            ctx.beginPath();
+            ctx.moveTo(prevX, prevY);
+            ctx.lineTo(x, y);
+            ctx.stroke();
+          }
+          prevX = x;
+          prevY = y;
+          prevVis = vis;
+        }
+        // Pulse head
+        const h = rot(arcPoint(r.a, r.b, phase, r.lift), cy, sy);
+        if (h[2] > 0 || h[0] * h[0] + h[1] * h[1] > 1) {
+          const hx = c + h[0] * R;
+          const hy = c - h[1] * R;
+          const g = ctx.createRadialGradient(hx, hy, 0, hx, hy, 8);
+          g.addColorStop(0, `rgba(${rgb}, 1)`);
+          g.addColorStop(1, `rgba(${rgb}, 0)`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(hx, hy, 8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        // Ripple where the pulse lands
+        if (phase > 0.9 || phase < 0.1) {
+          const q = rot(r.b, cy, sy);
+          if (q[2] > 0) {
+            const k = phase > 0.9 ? (phase - 0.9) / 0.2 : (phase + 0.1) / 0.2;
+            ctx.strokeStyle = `rgba(${rgb}, ${0.7 * (1 - k)})`;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.arc(c + q[0] * R, c - q[1] * R, 3 + k * 16, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // City nodes
+      ctx.fillStyle = `rgba(${rgb}, 0.85)`;
+      for (const v of cityList) {
+        const q = rot(v, cy, sy);
+        if (q[2] <= 0) continue;
+        ctx.beginPath();
+        ctx.arc(c + q[0] * R, c - q[1] * R, 2.2 + q[2] * 1.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    };
+
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      // 30 fps is plenty for a slow spin and halves the cost.
+      if (now - last < 33 || !visible || document.hidden) return;
+      last = now;
+      draw(true);
+    };
+
+    const start = () => {
+      cancelAnimationFrame(raf);
+      readTheme();
+      resize();
+      if (reduceMotion.matches) draw(false);
+      else raf = requestAnimationFrame(loop);
+    };
+
+    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+    let resizeTimer = 0;
+    new ResizeObserver(() => {
+      clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(start, 120);
+    }).observe(canvas);
+    new MutationObserver(() => {
+      readTheme();
+      if (reduceMotion.matches) draw(false);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    reduceMotion.addEventListener('change', start);
+  });
+</script>

@@ -68,6 +68,21 @@ const postCollection = defineCollection({
   }),
 });
 
+const docsCollection = defineCollection({
+  loader: glob({ pattern: ['*.md'], base: 'src/data/docs' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    /** Sidebar group heading. */
+    section: z.string(),
+    /** Position in the sidebar and in the previous/next links. */
+    order: z.number(),
+    /** File in the employee-360 repository this page is based on. */
+    source: z.string().optional(),
+  }),
+});
+
 export const collections = {
   post: postCollection,
+  docs: docsCollection,
 };

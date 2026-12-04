@@ -8,8 +8,10 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:py-20">
-    <div class="max-w-3xl">
+  <section
+    class="mx-auto grid max-w-7xl items-center gap-10 px-6 py-12 sm:px-10 md:py-16 lg:grid-cols-2 lg:px-16 lg:py-20"
+  >
+    <div class="max-w-xl">
       <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-link">Product updates</p>
       <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading sm:text-5xl">Changelog</h1>
       <p class="text-lg leading-relaxed text-muted">
@@ -17,5 +19,157 @@ const metadata = {
         available.
       </p>
     </div>
+
+    <figure class="changelog-empty mx-auto w-full max-w-md" aria-label="No release notes yet">
+      <svg viewBox="0 0 400 300" role="img" aria-labelledby="changelog-empty-title" class="h-auto w-full">
+        <title id="changelog-empty-title">An empty release timeline with a document waiting for its first entry</title>
+
+        <ellipse class="shadow" cx="200" cy="268" rx="90" ry="9" fill="currentColor" opacity="0.08"></ellipse>
+
+        <!-- timeline -->
+        <line
+          x1="70"
+          y1="40"
+          x2="70"
+          y2="250"
+          stroke="currentColor"
+          opacity="0.2"
+          stroke-width="3"
+          stroke-dasharray="4 8"></line>
+        <circle class="dot d1" cx="70" cy="70" r="8" fill="var(--aw-color-primary)"></circle>
+        <circle class="dot d2" cx="70" cy="145" r="8" fill="var(--aw-color-primary)"></circle>
+        <circle class="dot d3" cx="70" cy="220" r="8" fill="var(--aw-color-primary)"></circle>
+
+        <!-- floating document -->
+        <g class="float">
+          <rect
+            x="120"
+            y="55"
+            width="220"
+            height="170"
+            rx="14"
+            fill="var(--aw-color-bg-page)"
+            stroke="currentColor"
+            stroke-opacity="0.25"
+            stroke-width="2"></rect>
+          <rect x="144" y="82" width="90" height="12" rx="6" fill="var(--aw-color-primary)" opacity="0.85"></rect>
+          <rect class="line l1" x="144" y="112" width="170" height="9" rx="4.5" fill="currentColor" opacity="0.15"
+          ></rect>
+          <rect class="line l2" x="144" y="134" width="140" height="9" rx="4.5" fill="currentColor" opacity="0.15"
+          ></rect>
+          <rect class="line l3" x="144" y="156" width="155" height="9" rx="4.5" fill="currentColor" opacity="0.15"
+          ></rect>
+          <g class="sparkle" fill="var(--aw-color-primary)">
+            <path d="M310 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"></path>
+          </g>
+          <g class="clock" transform="translate(290 190)">
+            <circle r="18" fill="var(--aw-color-bg-page)" stroke="var(--aw-color-primary)" stroke-width="3"></circle>
+            <line
+              class="hand"
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="-11"
+              stroke="var(--aw-color-primary)"
+              stroke-width="3"
+              stroke-linecap="round"></line>
+            <line x1="0" y1="0" x2="7" y2="3" stroke="var(--aw-color-primary)" stroke-width="3" stroke-linecap="round"
+            ></line>
+          </g>
+        </g>
+      </svg>
+      <figcaption class="mt-2 text-center text-sm text-muted">The first release notes will appear here.</figcaption>
+    </figure>
   </section>
 </Layout>
+
+<style>
+  .changelog-empty {
+    color: var(--aw-color-text-default);
+  }
+  .float {
+    animation: changelog-float 4s ease-in-out infinite;
+  }
+  .shadow {
+    transform-origin: 200px 268px;
+    animation: changelog-shadow 4s ease-in-out infinite;
+  }
+  .dot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: changelog-pulse 2.4s ease-in-out infinite;
+  }
+  .d2 {
+    animation-delay: 0.4s;
+  }
+  .d3 {
+    animation-delay: 0.8s;
+  }
+  .line {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: changelog-write 3.6s ease-in-out infinite;
+  }
+  .l2 {
+    animation-delay: 0.3s;
+  }
+  .l3 {
+    animation-delay: 0.6s;
+  }
+  .sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: changelog-twinkle 2.2s ease-in-out infinite;
+  }
+  .hand {
+    transform-origin: 0 0;
+    animation: changelog-spin 6s linear infinite;
+  }
+  @keyframes changelog-float {
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  @keyframes changelog-shadow {
+    50% {
+      transform: scaleX(0.88);
+      opacity: 0.5;
+    }
+  }
+  @keyframes changelog-pulse {
+    50% {
+      transform: scale(1.35);
+      opacity: 0.55;
+    }
+  }
+  @keyframes changelog-write {
+    0%,
+    100% {
+      transform: scaleX(0.25);
+    }
+    50% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes changelog-twinkle {
+    50% {
+      transform: scale(1.5) rotate(20deg);
+      opacity: 0.4;
+    }
+  }
+  @keyframes changelog-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .float,
+    .shadow,
+    .dot,
+    .line,
+    .sparkle,
+    .hand {
+      animation: none;
+    }
+  }
+</style>

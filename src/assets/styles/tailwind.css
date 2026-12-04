@@ -182,5 +182,5 @@ footer :is(a, button):focus-visible {
 
 /* Slightly smaller overall scale: all rem-based text and spacing shrink together. */
 html {
-  font-size: 97.5%;
+  font-size: 106%;
 }

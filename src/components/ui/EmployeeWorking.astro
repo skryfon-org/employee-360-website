@@ -1,0 +1,411 @@
+---
+// Original illustration of an employee working at a desk, animated with CSS only:
+// typing arm, breathing, a screen that fills in and ticks off a request, rising steam,
+// a swaying plant and a ticking clock. Respects reduced motion.
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+---
+
+<figure class:list={['employee-scene', className]} aria-label="An employee working at a desk">
+  <svg viewBox="0 0 480 340" role="img" aria-labelledby="emp-title" class="h-auto w-full">
+    <title id="emp-title">An employee working at a desk while a leave request is approved on screen</title>
+
+    <!-- backdrop -->
+    <ellipse cx="240" cy="300" rx="210" ry="22" fill="currentColor" opacity="0.06"></ellipse>
+    <circle cx="250" cy="165" r="150" fill="var(--aw-color-primary)" opacity="0.08"></circle>
+
+    <!-- wall clock -->
+    <g transform="translate(232 52)">
+      <circle r="22" fill="var(--aw-color-bg-page)" stroke="currentColor" stroke-opacity="0.35" stroke-width="2.5"
+      ></circle>
+      <line
+        class="hand-min"
+        x1="0"
+        y1="0"
+        x2="0"
+        y2="-14"
+        stroke="var(--aw-color-primary)"
+        stroke-width="2.5"
+        stroke-linecap="round"></line>
+      <line class="hand-hour" x1="0" y1="0" x2="0" y2="-9" stroke="currentColor" stroke-width="3" stroke-linecap="round"
+      ></line>
+      <circle r="2.5" fill="currentColor"></circle>
+    </g>
+
+    <!-- plant -->
+    <g transform="translate(62 240)">
+      <g class="plant">
+        <ellipse cx="-9" cy="-30" rx="7" ry="20" fill="#34a98f" transform="rotate(-24 -9 -30)"></ellipse>
+        <ellipse cx="9" cy="-34" rx="7" ry="22" fill="#2f9a82" transform="rotate(22 9 -34)"></ellipse>
+        <ellipse cx="0" cy="-40" rx="6" ry="24" fill="#3bb89d"></ellipse>
+      </g>
+      <path d="M-14 -4 h28 l-4 24 h-20z" fill="#c9825b"></path>
+    </g>
+
+    <!-- chair back -->
+    <rect x="368" y="158" width="20" height="104" rx="10" fill="currentColor" opacity="0.18"></rect>
+    <rect x="376" y="258" width="8" height="46" rx="4" fill="currentColor" opacity="0.18"></rect>
+    <ellipse cx="380" cy="304" rx="34" ry="6" fill="currentColor" opacity="0.12"></ellipse>
+
+    <!-- person -->
+    <g class="breathe">
+      <!-- torso -->
+      <rect x="312" y="150" width="62" height="96" rx="24" fill="var(--aw-color-primary)"></rect>
+      <!-- neck + head -->
+      <rect x="318" y="134" width="14" height="22" rx="6" fill="#e7b48e"></rect>
+      <circle cx="322" cy="116" r="26" fill="#f0c4a0"></circle>
+      <path d="M296 112 q2 -30 30 -30 q26 0 26 24 q-14 -12 -30 -8 q-12 4 -26 14z" fill="#2b3a4a"></path>
+      <circle cx="311" cy="118" r="2.4" fill="#2b3a4a" class="blink"></circle>
+      <path d="M306 128 q6 5 12 0" fill="none" stroke="#b9714f" stroke-width="2" stroke-linecap="round"></path>
+    </g>
+
+    <!-- arm (typing) -->
+    <g class="arm">
+      <path d="M326 172 L298 206" stroke="#e9ac86" stroke-width="13" stroke-linecap="round"></path>
+      <path d="M298 206 L268 232" stroke="var(--aw-color-primary)" stroke-width="14" stroke-linecap="round"></path>
+      <circle cx="264" cy="234" r="7.5" fill="#f0c4a0"></circle>
+    </g>
+
+    <!-- monitor -->
+    <rect
+      x="92"
+      y="104"
+      width="176"
+      height="118"
+      rx="12"
+      fill="var(--aw-color-bg-page)"
+      stroke="currentColor"
+      stroke-opacity="0.4"
+      stroke-width="3"></rect>
+    <rect x="104" y="116" width="152" height="94" rx="6" fill="currentColor" opacity="0.05"></rect>
+    <!-- screen content -->
+    <rect x="114" y="124" width="60" height="9" rx="4.5" fill="var(--aw-color-primary)"></rect>
+    <rect class="line l1" x="114" y="142" width="110" height="7" rx="3.5" fill="currentColor" opacity="0.2"></rect>
+    <rect class="line l2" x="114" y="156" width="86" height="7" rx="3.5" fill="currentColor" opacity="0.2"></rect>
+    <rect class="line l3" x="114" y="170" width="98" height="7" rx="3.5" fill="currentColor" opacity="0.2"></rect>
+    <g transform="translate(114 184)">
+      <rect class="bar b1" x="0" y="0" width="12" height="18" rx="3" fill="var(--aw-color-primary)" opacity="0.5"
+      ></rect>
+      <rect class="bar b2" x="18" y="0" width="12" height="18" rx="3" fill="var(--aw-color-primary)" opacity="0.7"
+      ></rect>
+      <rect class="bar b3" x="36" y="0" width="12" height="18" rx="3" fill="var(--aw-color-primary)"></rect>
+    </g>
+    <!-- approval badge on screen -->
+    <g transform="translate(222 188)">
+      <g class="badge">
+        <circle r="13" fill="var(--aw-color-primary)"></circle>
+        <path
+          d="M-5.5 0.5 l4 4 l7 -8"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </g>
+    </g>
+    <!-- stand -->
+    <rect x="170" y="222" width="20" height="14" fill="currentColor" opacity="0.3"></rect>
+    <rect x="146" y="234" width="68" height="7" rx="3.5" fill="currentColor" opacity="0.3"></rect>
+
+    <!-- desk -->
+    <rect
+      x="36"
+      y="240"
+      width="408"
+      height="13"
+      rx="6.5"
+      fill="var(--aw-color-surface-elevated)"
+      stroke="currentColor"
+      stroke-opacity="0.25"
+      stroke-width="2"></rect>
+    <rect x="62" y="253" width="10" height="52" rx="4" fill="currentColor" opacity="0.2"></rect>
+    <rect x="408" y="253" width="10" height="52" rx="4" fill="currentColor" opacity="0.2"></rect>
+    <!-- keyboard -->
+    <rect
+      x="236"
+      y="231"
+      width="60"
+      height="9"
+      rx="4"
+      fill="var(--aw-color-bg-page)"
+      stroke="currentColor"
+      stroke-opacity="0.35"
+      stroke-width="1.5"></rect>
+
+    <!-- mug with steam -->
+    <g transform="translate(404 214)">
+      <rect
+        x="-9"
+        y="0"
+        width="20"
+        height="26"
+        rx="5"
+        fill="#f4f4f5"
+        stroke="currentColor"
+        stroke-opacity="0.3"
+        stroke-width="1.5"></rect>
+      <path d="M11 6 q9 0 9 8 q0 7 -9 7" fill="none" stroke="currentColor" stroke-opacity="0.35" stroke-width="2"
+      ></path>
+      <path
+        class="steam s1"
+        d="M-3 -4 q-5 -8 0 -14 q5 -6 0 -12"
+        fill="none"
+        stroke="currentColor"
+        stroke-opacity="0.35"
+        stroke-width="2"
+        stroke-linecap="round"></path>
+      <path
+        class="steam s2"
+        d="M5 -4 q-5 -8 0 -14 q5 -6 0 -12"
+        fill="none"
+        stroke="currentColor"
+        stroke-opacity="0.35"
+        stroke-width="2"
+        stroke-linecap="round"></path>
+    </g>
+
+    <!-- floating status chips -->
+    <g transform="translate(344 36)">
+      <g class="chip c1">
+        <rect
+          x="-62"
+          y="-14"
+          width="124"
+          height="28"
+          rx="14"
+          fill="var(--aw-color-bg-page)"
+          stroke="var(--aw-color-primary)"
+          stroke-opacity="0.6"></rect>
+        <circle cx="-46" cy="0" r="6" fill="var(--aw-color-primary)"></circle>
+        <path
+          d="M-49 0.5 l2.4 2.4 l4 -5"
+          fill="none"
+          stroke="#fff"
+          stroke-width="1.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+        <text
+          x="-34"
+          y="4"
+          font-size="11.5"
+          font-weight="500"
+          fill="currentColor"
+          font-family="Inter, system-ui, sans-serif">Leave approved</text
+        >
+      </g>
+    </g>
+    <g transform="translate(130 74)">
+      <g class="chip c2">
+        <rect
+          x="-54"
+          y="-14"
+          width="108"
+          height="28"
+          rx="14"
+          fill="var(--aw-color-bg-page)"
+          stroke="var(--aw-color-primary)"
+          stroke-opacity="0.6"></rect>
+        <circle cx="-38" cy="0" r="4.5" fill="var(--aw-color-primary)"></circle>
+        <text
+          x="-28"
+          y="4"
+          font-size="11.5"
+          font-weight="500"
+          fill="currentColor"
+          font-family="Inter, system-ui, sans-serif">Status logged</text
+        >
+      </g>
+    </g>
+  </svg>
+</figure>
+
+<style>
+  .employee-scene {
+    color: var(--aw-color-text-default);
+  }
+  .breathe {
+    animation: emp-breathe 4s ease-in-out infinite;
+  }
+  .arm {
+    transform-origin: 298px 206px;
+    animation: emp-type 0.55s ease-in-out infinite alternate;
+  }
+  .blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: emp-blink 5s infinite;
+  }
+  .line,
+  .bar {
+    transform-box: fill-box;
+  }
+  .line {
+    transform-origin: left center;
+    animation: emp-write 5s ease-in-out infinite;
+  }
+  .l2 {
+    animation-delay: 0.4s;
+  }
+  .l3 {
+    animation-delay: 0.8s;
+  }
+  .bar {
+    transform-origin: center bottom;
+    animation: emp-bar 3.2s ease-in-out infinite;
+  }
+  .b2 {
+    animation-delay: 0.25s;
+  }
+  .b3 {
+    animation-delay: 0.5s;
+  }
+  .badge {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: emp-badge 6s ease-in-out infinite;
+  }
+  .steam {
+    animation: emp-steam 3s ease-in-out infinite;
+  }
+  .s2 {
+    animation-delay: 1.2s;
+  }
+  .plant {
+    transform-origin: 0 0;
+    animation: emp-sway 5s ease-in-out infinite alternate;
+  }
+  .hand-min {
+    animation: emp-spin 12s linear infinite;
+  }
+  .hand-hour {
+    animation: emp-spin 144s linear infinite;
+  }
+  .chip {
+    animation: emp-float 5s ease-in-out infinite;
+  }
+  .c2 {
+    animation-delay: 1.6s;
+  }
+  @keyframes emp-breathe {
+    50% {
+      transform: translateY(2px);
+    }
+  }
+  @keyframes emp-type {
+    to {
+      transform: rotate(4deg);
+    }
+  }
+  @keyframes emp-blink {
+    0%,
+    94%,
+    100% {
+      transform: scaleY(1);
+    }
+    97% {
+      transform: scaleY(0.1);
+    }
+  }
+  @keyframes emp-write {
+    0%,
+    100% {
+      transform: scaleX(0.2);
+    }
+    45%,
+    80% {
+      transform: scaleX(1);
+    }
+  }
+  @keyframes emp-bar {
+    0%,
+    100% {
+      transform: scaleY(0.35);
+    }
+    50% {
+      transform: scaleY(1);
+    }
+  }
+  @keyframes emp-badge {
+    0%,
+    45% {
+      transform: scale(0);
+      opacity: 0;
+    }
+    55% {
+      transform: scale(1.2);
+      opacity: 1;
+    }
+    62%,
+    88% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0);
+      opacity: 0;
+    }
+  }
+  @keyframes emp-steam {
+    0% {
+      transform: translateY(4px);
+      opacity: 0;
+    }
+    40% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-8px);
+      opacity: 0;
+    }
+  }
+  @keyframes emp-sway {
+    to {
+      transform: rotate(3deg);
+    }
+  }
+  @keyframes emp-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes emp-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+  /* Animations stop while the illustration is off-screen. */
+  .is-paused :global(*) {
+    animation-play-state: paused !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .breathe,
+    .arm,
+    .blink,
+    .line,
+    .bar,
+    .badge,
+    .steam,
+    .plant,
+    .hand-min,
+    .hand-hour,
+    .chip {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.employee-scene').forEach((el) => {
+    el.classList.add('is-paused');
+    new IntersectionObserver(([e]) => el.classList.toggle('is-paused', !e.isIntersecting), {
+      rootMargin: '80px',
+    }).observe(el);
+  });
+</script>

@@ -1,0 +1,293 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '~/layouts/PageLayout.astro';
+
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  title: string;
+  description: string;
+  slug: string;
+  source?: string;
+  headings?: MarkdownHeading[];
+}
+
+const { title, description, slug, source, headings = [] } = Astro.props;
+
+const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
+const productVersion = 'v0.1.1';
+const siteRepo = 'https://github.com/skryfon-org/employee-360-website';
+const productRepo = 'https://github.com/skryfon-org/employee-360';
+const editUrl = `${siteRepo}/edit/main/src/data/docs/${slug}.md`;
+
+const pages = (await getCollection('docs')).sort((a, b) => a.data.order - b.data.order);
+const sections: { name: string; items: typeof pages }[] = [];
+for (const page of pages) {
+  const group = sections.find((s) => s.name === page.data.section);
+  if (group) group.items.push(page);
+  else sections.push({ name: page.data.section, items: [page] });
+}
+
+const index = pages.findIndex((p) => p.id === slug);
+const prev = index > 0 ? pages[index - 1] : undefined;
+const next = index >= 0 && index < pages.length - 1 ? pages[index + 1] : undefined;
+
+const linkClass =
+  'block rounded-md px-3 py-1.5 text-sm text-muted hover:bg-surface-elevated hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+---
+
+<Layout metadata={{ title, description }}>
+  <div
+    id="docs-progress"
+    aria-hidden="true"
+    class="pointer-events-none fixed inset-x-0 top-0 z-50 h-0.5 origin-left scale-x-0 bg-primary"
+  >
+  </div>
+  <div
+    class="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:px-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-12 lg:px-16 lg:py-14 xl:grid-cols-[14rem_minmax(0,1fr)_13rem]"
+  >
+    <aside class="lg:sticky lg:top-24 lg:self-start" data-pagefind-ignore>
+      <div id="docs-search" class="mb-4" hidden></div>
+      <details class="group rounded-lg border border-border lg:hidden">
+        <summary class="cursor-pointer px-4 py-3 text-sm font-semibold text-heading">Documentation menu</summary>
+        <nav aria-label="Documentation" class="px-2 pb-3">
+          {
+            sections.map((section) => (
+              <div class="mt-3">
+                <p class="px-3 text-xs font-semibold uppercase tracking-wider text-heading">{section.name}</p>
+                <ul class="mt-1">
+                  {section.items.map((item) => (
+                    <li>
+                      <a
+                        href={`/docs/${item.id}`}
+                        class:list={[linkClass, { 'bg-surface-elevated font-semibold text-heading': item.id === slug }]}
+                        aria-current={item.id === slug ? 'page' : undefined}
+                      >
+                        {item.data.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </nav>
+      </details>
+
+      <nav aria-label="Documentation" class="hidden lg:block">
+        {
+          sections.map((section, i) => (
+            <div class:list={{ 'mt-6': i > 0 }}>
+              <p class="px-3 text-xs font-semibold uppercase tracking-wider text-heading">{section.name}</p>
+              <ul class="mt-2">
+                {section.items.map((item) => (
+                  <li>
+                    <a
+                      href={`/docs/${item.id}`}
+                      class:list={[linkClass, { 'bg-surface-elevated font-semibold text-heading': item.id === slug }]}
+                      aria-current={item.id === slug ? 'page' : undefined}
+                    >
+                      {item.data.title}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </nav>
+    </aside>
+
+    <article class="min-w-0" data-pagefind-body>
+      <p class="mb-2 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
+        Documentation
+        <a
+          href="/changelog"
+          class="rounded-full border border-border px-2 py-0.5 text-xs font-medium normal-case tracking-normal text-muted hover:text-heading"
+          data-pagefind-ignore>{productVersion}</a
+        >
+      </p>
+      <h1 class="font-heading text-4xl font-bold tracking-tight text-heading">{title}</h1>
+      <p class="mt-3 text-lg leading-relaxed text-muted">{description}</p>
+
+      <div
+        class="prose prose-slate mt-8 max-w-3xl dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-heading prose-headings:font-bold prose-headings:tracking-tight prose-a:text-link prose-table:text-sm"
+      >
+        <slot />
+      </div>
+
+      <p class="mt-10 max-w-3xl text-sm text-muted" data-pagefind-ignore>
+        <a class="text-link underline underline-offset-4 hover:no-underline" href={editUrl} rel="noopener"
+          >Edit this page on GitHub</a
+        >
+        {
+          source && (
+            <>
+              {' · '}Based on{' '}
+              <a
+                class="text-link underline underline-offset-4 hover:no-underline"
+                href={`${productRepo}/blob/main/${source}`}
+                rel="noopener"
+              >
+                <code>{source}</code>
+              </a>{' '}
+              in the Employee360 repository.
+            </>
+          )
+        }
+      </p>
+
+      <nav aria-label="Previous and next" class="mt-12 grid max-w-3xl gap-4 border-t border-border pt-6 sm:grid-cols-2">
+        {
+          prev ? (
+            <a
+              href={`/docs/${prev.id}`}
+              class="rounded-lg border border-border p-4 hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span class="block text-xs uppercase tracking-wider text-muted">Previous</span>
+              <span class="font-semibold text-heading">{prev.data.title}</span>
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next && (
+            <a
+              href={`/docs/${next.id}`}
+              class="rounded-lg border border-border p-4 text-right hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+            >
+              <span class="block text-xs uppercase tracking-wider text-muted">Next</span>
+              <span class="font-semibold text-heading">{next.data.title}</span>
+            </a>
+          )
+        }
+      </nav>
+    </article>
+
+    {
+      toc.length > 1 && (
+        <nav aria-label="On this page" class="hidden xl:sticky xl:top-24 xl:block xl:self-start" data-pagefind-ignore>
+          <p class="px-3 text-xs font-semibold uppercase tracking-wider text-heading">On this page</p>
+          <ul class="mt-2 border-l border-border">
+            {toc.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class:list={[
+                    '-ml-px block border-l border-transparent py-1 text-sm text-muted hover:border-primary hover:text-heading focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+                    h.depth === 3 ? 'pl-6' : 'pl-3',
+                  ]}
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+  </div>
+</Layout>
+
+<style is:global>
+  /* Pagefind UI follows the site theme tokens. */
+  #docs-search {
+    --pagefind-ui-scale: 0.8;
+    --pagefind-ui-primary: var(--aw-color-primary);
+    --pagefind-ui-text: var(--aw-color-text-default);
+    --pagefind-ui-background: var(--aw-color-bg-page);
+    --pagefind-ui-border: var(--aw-color-border, rgba(127, 127, 127, 0.3));
+    --pagefind-ui-tag: var(--aw-color-surface, rgba(127, 127, 127, 0.15));
+    --pagefind-ui-font: inherit;
+  }
+  .docs-copy {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    border: 1px solid color-mix(in oklab, currentColor 20%, transparent);
+    border-radius: 0.375rem;
+    background: var(--aw-color-bg-page);
+    color: var(--aw-color-text-muted);
+    font-size: 0.75rem;
+    line-height: 1;
+    padding: 0.35rem 0.55rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .docs-pre:hover .docs-copy,
+  .docs-copy:focus-visible {
+    opacity: 1;
+  }
+  @media (hover: none) {
+    .docs-copy {
+      opacity: 1;
+    }
+  }
+</style>
+
+<script>
+  // Reading progress bar.
+  const bar = document.getElementById('docs-progress');
+  if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  }
+
+  // Copy buttons on code blocks.
+  document.querySelectorAll<HTMLPreElement>('article .prose pre').forEach((pre) => {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'docs-pre relative';
+    pre.parentNode?.insertBefore(wrapper, pre);
+    wrapper.appendChild(pre);
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'docs-copy';
+    button.textContent = 'Copy';
+    button.setAttribute('aria-label', 'Copy code to clipboard');
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+        button.textContent = 'Copied';
+      } catch {
+        button.textContent = 'Press Ctrl+C';
+      }
+      setTimeout(() => (button.textContent = 'Copy'), 1800);
+    });
+    wrapper.appendChild(button);
+  });
+
+  // Search: Pagefind is generated at build time, so it is absent in `astro dev`.
+  (async () => {
+    const container = document.getElementById('docs-search');
+    // The search index only exists in a built site, so skip it under `astro dev`.
+    if (!container || import.meta.env.DEV) return;
+    try {
+      const base = '/pagefind/';
+      const head = await fetch(base + 'pagefind-ui.js', { method: 'HEAD' });
+      if (!head.ok) return;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = base + 'pagefind-ui.css';
+      document.head.appendChild(link);
+      await new Promise<void>((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = base + 'pagefind-ui.js';
+        script.onload = () => resolve();
+        script.onerror = () => reject(new Error('pagefind'));
+        document.head.appendChild(script);
+      });
+      container.hidden = false;
+      // @ts-expect-error PagefindUI is defined by the script above
+      new window.PagefindUI({ element: '#docs-search', showSubResults: true, showImages: false });
+    } catch {
+      container.hidden = true;
+    }
+  })();
+</script>

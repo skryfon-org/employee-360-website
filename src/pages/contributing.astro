@@ -8,27 +8,27 @@ const metadata = {
 ---
 
 <Layout metadata={metadata}>
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:py-20">
-    <div class="max-w-3xl">
+  <section class="mx-auto max-w-7xl px-6 py-12 sm:px-10 md:py-16 lg:px-16 lg:py-20">
+    <div data-reveal class="max-w-3xl">
       <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-link">Open source</p>
       <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading sm:text-5xl">Contributing</h1>
       <p class="text-lg leading-relaxed text-muted">
         Contributions are welcome. Before beginning a larger change, such as a new module, schema change, or new
-        dependency, open an issue to agree on scope. Read the full
+        dependency, open an issue to agree on scope. Read the full{' '}
         <a
-          class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           href="https://github.com/skryfon-org/employee-360/blob/main/CONTRIBUTING.md">contribution guide</a
-        >
-        and follow the
+        >{' '}
+        and follow the{' '}
         <a
-          class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           href="https://github.com/skryfon-org/employee-360/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a
         >.
       </p>
     </div>
 
     <div class="mt-10 grid gap-6 border-t border-border pt-8 lg:grid-cols-2 lg:gap-10">
-      <section aria-labelledby="setup-heading">
+      <section data-reveal aria-labelledby="setup-heading">
         <h2 id="setup-heading" class="mb-4 text-2xl font-bold tracking-tight text-heading">Local setup</h2>
         <p class="mb-4 leading-relaxed text-muted">
           You’ll need Go 1.26 or newer, Node.js 24 with pnpm 11, and Docker Compose or Podman. Enable Corepack to use
@@ -71,21 +71,21 @@ const metadata = {
           </li>
         </ul>
         <p class="mt-4 leading-relaxed text-muted">
-          See the
+          See the{' '}
           <a
-            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             href="https://github.com/skryfon-org/employee-360/blob/main/README.md">README</a
-          >
-          for local URLs and the
+          >{' '}
+          for local URLs and the{' '}
           <a
-            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             href="https://github.com/skryfon-org/employee-360/blob/main/docs/configuration.md">configuration guide</a
-          >
+          >{' '}
           for environment settings.
         </p>
       </section>
 
-      <section aria-labelledby="checks-heading">
+      <section data-reveal aria-labelledby="checks-heading">
         <h2 id="checks-heading" class="mb-4 text-2xl font-bold tracking-tight text-heading">Checks and tests</h2>
         <p class="mb-4 leading-relaxed text-muted">
           Run the relevant checks for the code you changed. Backend integration tests require a live PostgreSQL database
@@ -117,14 +117,14 @@ const metadata = {
         <pre
           class="mt-4 overflow-x-auto rounded-lg border border-border bg-surface-elevated p-4 text-sm leading-relaxed text-default"><code>git commit -s -m "Holidays: add ICS export"</code></pre>
         <p class="mt-4 leading-relaxed text-muted">
-          Submit your pull request against `main` using the repository
+          Submit your pull request against `main` using the repository{' '}
           <a
-            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             href="https://github.com/skryfon-org/employee-360/blob/main/.github/pull_request_template.md"
             >pull request template</a
-          >. See the full guide for review requirements. Report security issues using the
+          >. See the full guide for review requirements. Report security issues using the{' '}
           <a
-            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            class="font-semibold text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             href="https://github.com/skryfon-org/employee-360/blob/main/SECURITY.md">security policy</a
           >, not a public issue.
         </p>
