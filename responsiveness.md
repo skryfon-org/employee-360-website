@@ -15,12 +15,12 @@ This document defines how the Employee360 promotional website should adapt acros
 
 Use these reference viewport ranges when designing and reviewing layouts:
 
-| Range | Width |
-|---|---:|
-| Small mobile | 320px–479px |
-| Large mobile | 480px–767px |
-| Tablet | 768px–1023px |
-| Desktop | 1024px–1279px |
+| Range         |            Width |
+| ------------- | ---------------: |
+| Small mobile  |      320px–479px |
+| Large mobile  |      480px–767px |
+| Tablet        |     768px–1023px |
+| Desktop       |    1024px–1279px |
 | Large desktop | 1280px and above |
 
 - Adapt these ranges to AstroWind's existing Tailwind configuration and project conventions where appropriate. Inspect the installed configuration before adding custom breakpoints.

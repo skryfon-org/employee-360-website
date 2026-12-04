@@ -16,16 +16,16 @@ These guidelines define how to build and select components for the Employee360 p
 
 Use libraries as implementation references and targeted sources, not as a reason to add multiple overlapping systems.
 
-| Source | Intended role |
-|---|---|
-| AstroWind | Primary foundation; reuse its established layout, navigation, theme, and marketing patterns where appropriate. |
-| HyperUI | Reference for static marketing sections and layouts. Adapt the markup and styles to the project. |
-| Flowbite | Source for interactive UI patterns when the interaction is needed and fits the existing stack. |
-| Magic UI | Selected, restrained animation patterns only. Respect reduced-motion preferences. |
-| Preline | Optional source for interactive patterns when there is a clear gap. |
-| daisyUI | Optional source for themed components when it fits the existing Tailwind setup. |
-| shadcn/ui | Optional source for complex components when React is justified. |
-| Aceternity UI | Optional source for a specific visual effect when it supports the brand without adding visual noise. |
+| Source        | Intended role                                                                                                  |
+| ------------- | -------------------------------------------------------------------------------------------------------------- |
+| AstroWind     | Primary foundation; reuse its established layout, navigation, theme, and marketing patterns where appropriate. |
+| HyperUI       | Reference for static marketing sections and layouts. Adapt the markup and styles to the project.               |
+| Flowbite      | Source for interactive UI patterns when the interaction is needed and fits the existing stack.                 |
+| Magic UI      | Selected, restrained animation patterns only. Respect reduced-motion preferences.                              |
+| Preline       | Optional source for interactive patterns when there is a clear gap.                                            |
+| daisyUI       | Optional source for themed components when it fits the existing Tailwind setup.                                |
+| shadcn/ui     | Optional source for complex components when React is justified.                                                |
+| Aceternity UI | Optional source for a specific visual effect when it supports the brand without adding visual noise.           |
 
 Implementation rules:
 

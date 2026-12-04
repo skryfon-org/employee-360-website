@@ -10,12 +10,15 @@
 ## 1. Brand Identity
 
 ### Brand Name
+
 Employee360
 
 ### Brand Positioning
+
 A modern workforce management platform designed to simplify employee management, project coordination and organisational operations.
 
 ### Brand Personality
+
 - Professional
 - Modern
 - Reliable
@@ -39,38 +42,38 @@ The design should balance visual appeal with readability and usability.
 
 ### Primary Brand Colours
 
-| Token | Hex | Usage |
-|---|---|---|
-| Midnight | #020617 | Dark backgrounds |
-| Navy | #0F172A | Cards and surfaces |
-| Teal | #14B8A6 | Primary brand accent |
-| Off-white | #F8FAFC | Light backgrounds |
+| Token     | Hex     | Usage                |
+| --------- | ------- | -------------------- |
+| Midnight  | #020617 | Dark backgrounds     |
+| Navy      | #0F172A | Cards and surfaces   |
+| Teal      | #14B8A6 | Primary brand accent |
+| Off-white | #F8FAFC | Light backgrounds    |
 
 ### Extended Dark Theme Palette
 
-| Token | Hex | Usage |
-|---|---|---|
-| Background | #020617 | Main background |
-| Surface | #0F172A | Cards and sections |
-| Elevated Surface | #1E293B | Elevated components |
-| Primary Text | #F8FAFC | Headings and body text |
-| Secondary Text | #94A3B8 | Supporting text |
-| Border | #334155 | Card and section borders |
-| Primary Accent | #14B8A6 | Buttons and highlights |
-| Accent Hover | #0D9488 | Hover states |
+| Token            | Hex     | Usage                    |
+| ---------------- | ------- | ------------------------ |
+| Background       | #020617 | Main background          |
+| Surface          | #0F172A | Cards and sections       |
+| Elevated Surface | #1E293B | Elevated components      |
+| Primary Text     | #F8FAFC | Headings and body text   |
+| Secondary Text   | #94A3B8 | Supporting text          |
+| Border           | #334155 | Card and section borders |
+| Primary Accent   | #14B8A6 | Buttons and highlights   |
+| Accent Hover     | #0D9488 | Hover states             |
 
 ### Extended Light Theme Palette
 
-| Token | Hex | Usage |
-|---|---|---|
-| Background | #F8FAFC | Main background |
-| Surface | #FFFFFF | Cards and sections |
-| Elevated Surface | #F1F5F9 | Elevated components |
-| Primary Text | #0F172A | Headings and body text |
-| Secondary Text | #475569 | Supporting text |
-| Border | #E2E8F0 | Card and section borders |
-| Primary Accent | #0F766E | Buttons and highlights |
-| Accent Hover | #115E59 | Hover states |
+| Token            | Hex     | Usage                    |
+| ---------------- | ------- | ------------------------ |
+| Background       | #F8FAFC | Main background          |
+| Surface          | #FFFFFF | Cards and sections       |
+| Elevated Surface | #F1F5F9 | Elevated components      |
+| Primary Text     | #0F172A | Headings and body text   |
+| Secondary Text   | #475569 | Supporting text          |
+| Border           | #E2E8F0 | Card and section borders |
+| Primary Accent   | #0F766E | Buttons and highlights   |
+| Accent Hover     | #115E59 | Hover states             |
 
 ### Colour Usage Rules
 
@@ -93,16 +96,16 @@ Use Inter throughout the website.
 
 ### Typography Scale
 
-| Element | Desktop Size | Mobile Size |
-|---|---:|---:|
-| Hero Heading | 64px | 40px |
-| H1 | 48px | 36px |
-| H2 | 36px | 28px |
-| H3 | 24px | 22px |
-| H4 | 20px | 18px |
-| Body Large | 18px | 17px |
-| Body | 16px | 16px |
-| Small | 14px | 14px |
+| Element      | Desktop Size | Mobile Size |
+| ------------ | -----------: | ----------: |
+| Hero Heading |         64px |        40px |
+| H1           |         48px |        36px |
+| H2           |         36px |        28px |
+| H3           |         24px |        22px |
+| H4           |         20px |        18px |
+| Body Large   |         18px |        17px |
+| Body         |         16px |        16px |
+| Small        |         14px |        14px |
 
 ### Typography Rules
 
@@ -128,16 +131,16 @@ Use Inter throughout the website.
 Use a consistent spacing system based on 4px increments.
 
 | Token | Value |
-|---|---:|
-| XS | 4px |
-| SM | 8px |
-| MD | 16px |
-| LG | 24px |
-| XL | 32px |
-| 2XL | 48px |
-| 3XL | 64px |
-| 4XL | 96px |
-| 5XL | 128px |
+| ----- | ----: |
+| XS    |   4px |
+| SM    |   8px |
+| MD    |  16px |
+| LG    |  24px |
+| XL    |  32px |
+| 2XL   |  48px |
+| 3XL   |  64px |
+| 4XL   |  96px |
+| 5XL   | 128px |
 
 ### Section Spacing
 
@@ -329,15 +332,15 @@ AstroWind.
 
 ### Preferred External Sources
 
-| Library | Intended Use |
-|---|---|
-| HyperUI | Static marketing layouts and sections |
-| Flowbite | Interactive UI components |
-| Magic UI | Selected animated components |
-| Preline | Optional interactive components |
-| shadcn/ui | Complex React components when justified |
-| Aceternity UI | Selected visual effects |
-| daisyUI | Optional themed components |
+| Library       | Intended Use                            |
+| ------------- | --------------------------------------- |
+| HyperUI       | Static marketing layouts and sections   |
+| Flowbite      | Interactive UI components               |
+| Magic UI      | Selected animated components            |
+| Preline       | Optional interactive components         |
+| shadcn/ui     | Complex React components when justified |
+| Aceternity UI | Selected visual effects                 |
+| daisyUI       | Optional themed components              |
 
 ### Implementation Rules
 
