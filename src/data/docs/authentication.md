@@ -8,11 +8,11 @@ source: shared-context.md
 
 ## Sign-in methods
 
-| Who | How |
-| --- | --- |
-| Admins | Email and password login |
-| Employees | One-time password (OTP) sent by email |
-| Everyone | Forgot and reset password, and invitation links for onboarding |
+| Who       | How                                                            |
+| --------- | -------------------------------------------------------------- |
+| Admins    | Email and password login                                       |
+| Employees | One-time password (OTP) sent by email                          |
+| Everyone  | Forgot and reset password, and invitation links for onboarding |
 
 Sign-in, forgot and reset password, and invitation accept and validate endpoints are throttled per account and per IP. See the rate limiting variables in [Configuration](/docs/configuration).
 
@@ -42,10 +42,10 @@ Every table that holds tenant data carries a `tenant_id` column. The tenant is r
 
 ## Roles
 
-| Role | Purpose |
-| --- | --- |
+| Role          | Purpose                                                                                                                     |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------- |
 | `super_admin` | Platform operators only. Tenant provisioning, platform health and global configuration. Created by the `bootstrap` command. |
-| `admin` | Manages the organisation's holidays, departments, positions, users and roles. |
-| `employee` | Uses the employee portal: profile, leave, work status and projects. |
+| `admin`       | Manages the organisation's holidays, departments, positions, users and roles.                                               |
+| `employee`    | Uses the employee portal: profile, leave, work status and projects.                                                         |
 
 > **Warning:** never grant `super_admin` to customers or tenant staff. It can register tenant domains without ownership verification.

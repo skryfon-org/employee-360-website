@@ -17,9 +17,9 @@ packages/ui ───┘                         backend/cmd/worker ── SMTP 
 
 ## Tech stack
 
-| Layer | Technology |
-| --- | --- |
-| Backend | Go, Gin, GORM with PostgreSQL, golang-migrate, River (job queue), JWT, Viper, Zerolog, optional Redis, Clean Architecture |
+| Layer    | Technology                                                                                                                            |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Backend  | Go, Gin, GORM with PostgreSQL, golang-migrate, River (job queue), JWT, Viper, Zerolog, optional Redis, Clean Architecture             |
 | Frontend | React, TypeScript, Vite, Tailwind CSS, TanStack Query, Zustand, React Hook Form with Zod, Orval-generated API client, pnpm workspaces |
 
 ## Key properties

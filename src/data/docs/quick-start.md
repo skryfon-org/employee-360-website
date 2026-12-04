@@ -27,12 +27,12 @@ make dev                        # API, email worker and both portals
 
 ## Where things run
 
-| URL | What |
-| --- | --- |
-| `http://localhost:5173` | Admin portal. Log in with `BOOTSTRAP_SUPER_ADMIN_EMAIL` and `BOOTSTRAP_SUPER_ADMIN_PASSWORD`. |
-| `http://localhost:5174` | Employee portal |
-| `http://localhost:8080/swagger/index.html` | API docs (development only) |
-| `http://localhost:8025` | Mailpit, which catches invitation, OTP and reset emails |
+| URL                                        | What                                                                                          |
+| ------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| `http://localhost:5173`                    | Admin portal. Log in with `BOOTSTRAP_SUPER_ADMIN_EMAIL` and `BOOTSTRAP_SUPER_ADMIN_PASSWORD`. |
+| `http://localhost:5174`                    | Employee portal                                                                               |
+| `http://localhost:8080/swagger/index.html` | API docs (development only)                                                                   |
+| `http://localhost:8025`                    | Mailpit, which catches invitation, OTP and reset emails                                       |
 
 > **Note:** `make bootstrap-admin` refuses the `<CHANGE_ME>` placeholder password from `.env.example`. Set a real one first.
 

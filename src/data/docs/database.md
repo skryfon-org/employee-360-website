@@ -20,13 +20,13 @@ Employee360 stores all tenant data in PostgreSQL 16 or later. The same database 
 
 ## Running migrations
 
-| Command | What it does |
-| --- | --- |
-| `make migrate` | Apply all pending migrations |
-| `make migrate-status` | Show migration status |
-| `make migrate-version` | Show the current version |
-| `make migrate-down` | Roll back the most recent migration |
-| `make migrate-reset` | Revert all migrations and reapply them |
+| Command                | What it does                           |
+| ---------------------- | -------------------------------------- |
+| `make migrate`         | Apply all pending migrations           |
+| `make migrate-status`  | Show migration status                  |
+| `make migrate-version` | Show the current version               |
+| `make migrate-down`    | Roll back the most recent migration    |
+| `make migrate-reset`   | Revert all migrations and reapply them |
 
 In production, run the `migrate` binary from the API image. See [Self-hosting](/docs/self-hosting).
 

@@ -22,11 +22,11 @@ docs/             Self-hosting, configuration and architecture guides
 
 The backend builds four binaries from `backend/cmd/`:
 
-| Command | Purpose |
-| --- | --- |
-| `api` | The HTTP API served under `/api/v1` |
-| `worker` | Sends transactional email from a River outbox table |
-| `migrate` | Applies database migrations |
+| Command     | Purpose                                                       |
+| ----------- | ------------------------------------------------------------- |
+| `api`       | The HTTP API served under `/api/v1`                           |
+| `worker`    | Sends transactional email from a River outbox table           |
+| `migrate`   | Applies database migrations                                   |
 | `bootstrap` | Creates the system tenant, roles and the platform super admin |
 
 ## Shared packages

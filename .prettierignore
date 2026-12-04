@@ -2,3 +2,5 @@ dist
 node_modules
 .github
 .changeset
+# Generated land-dot data for the globe (compact on purpose)
+src/data/globe-land.json

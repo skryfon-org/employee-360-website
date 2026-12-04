@@ -18,17 +18,17 @@ source: README.md
 
 ## Feature status
 
-| Module | Status | What's there |
-| --- | --- | --- |
-| Auth and onboarding | Shipped | Admin email and password login, employee OTP login, forgot and reset password, admin invitations, async email outbox |
-| Organisation | Shipped | Tenants and domains, departments, positions, roles, organisation settings |
-| Holiday calendar | Shipped | Holiday categories, year-wise calendars, calendar and list views |
-| Employee profiles | In progress | Admin-created employees, self-completed profiles, emergency contacts |
-| Leave management | In progress | Leave types, requests, approver routing, email notifications |
-| Work status | In progress | Daily status logs with leave, holidays and weekly offs |
-| Projects | In progress | Projects, assignments and allocations |
-| Dashboards and audit log | In progress | Employee home dashboard, admin audit log |
-| Courses, benefits, career growth, salary and tax, appraisal, company policies | Planned | |
+| Module                                                                        | Status      | What's there                                                                                                         |
+| ----------------------------------------------------------------------------- | ----------- | -------------------------------------------------------------------------------------------------------------------- |
+| Auth and onboarding                                                           | Shipped     | Admin email and password login, employee OTP login, forgot and reset password, admin invitations, async email outbox |
+| Organisation                                                                  | Shipped     | Tenants and domains, departments, positions, roles, organisation settings                                            |
+| Holiday calendar                                                              | Shipped     | Holiday categories, year-wise calendars, calendar and list views                                                     |
+| Employee profiles                                                             | In progress | Admin-created employees, self-completed profiles, emergency contacts                                                 |
+| Leave management                                                              | In progress | Leave types, requests, approver routing, email notifications                                                         |
+| Work status                                                                   | In progress | Daily status logs with leave, holidays and weekly offs                                                               |
+| Projects                                                                      | In progress | Projects, assignments and allocations                                                                                |
+| Dashboards and audit log                                                      | In progress | Employee home dashboard, admin audit log                                                                             |
+| Courses, benefits, career growth, salary and tax, appraisal, company policies | Planned     |                                                                                                                      |
 
 ## Next steps
 
