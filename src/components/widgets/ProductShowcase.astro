@@ -13,8 +13,8 @@ const { images } = Astro.props;
 ---
 
 <section aria-labelledby="showcase-heading" class="scroll-mt-20">
-  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20">
-    <header class="mx-auto mb-10 max-w-3xl text-center md:mb-12">
+  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20">
+    <header class="mx-auto mb-8 max-w-3xl text-center md:mb-10">
       <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Product showcase</p>
       <h2
         id="showcase-heading"
@@ -28,10 +28,10 @@ const { images } = Astro.props;
       </p>
     </header>
 
-    <div class="grid gap-6 md:grid-cols-2 md:gap-8">
+    <div class="grid gap-5 md:grid-cols-2 md:gap-6">
       {
         images.map(({ src, alt, title }, index) => (
-          <figure class="overflow-hidden rounded-xl border border-border bg-surface p-2">
+          <figure class="overflow-hidden rounded-xl border border-border bg-surface p-1.5">
             <img
               src={src}
               alt={alt}
@@ -41,7 +41,7 @@ const { images } = Astro.props;
               decoding="async"
               class="block h-auto w-full rounded-lg"
             />
-            <figcaption class="flex items-center justify-between gap-3 px-3 pb-2 pt-4">
+            <figcaption class="flex items-center justify-between gap-3 px-3 pb-2 pt-3">
               <span class="font-semibold text-heading">{title}</span>
               <span class="text-sm text-muted">0{index + 1} / 04</span>
             </figcaption>
