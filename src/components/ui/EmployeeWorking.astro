@@ -402,10 +402,16 @@ const { class: className = '' } = Astro.props;
 </style>
 
 <script>
-  document.querySelectorAll<HTMLElement>('.employee-scene').forEach((el) => {
-    el.classList.add('is-paused');
-    new IntersectionObserver(([e]) => el.classList.toggle('is-paused', !e.isIntersecting), {
-      rootMargin: '80px',
-    }).observe(el);
-  });
+  // Re-run after every client-side navigation (<ClientRouter />), not just the first load.
+  const init = () => {
+    document.querySelectorAll<HTMLElement>('.employee-scene:not([data-ready])').forEach((el) => {
+      el.dataset.ready = '1';
+      el.classList.add('is-paused');
+      new IntersectionObserver(([e]) => el.classList.toggle('is-paused', !e.isIntersecting), {
+        rootMargin: '80px',
+      }).observe(el);
+    });
+  };
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>

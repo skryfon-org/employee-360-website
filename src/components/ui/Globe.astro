@@ -14,7 +14,6 @@ const { class: className = '' } = Astro.props;
 <script>
   import land from '~/data/globe-land.json';
 
-  const canvases = document.querySelectorAll<HTMLCanvasElement>('canvas[data-globe]');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const RAD = Math.PI / 180;
 
@@ -91,7 +90,7 @@ const { class: className = '' } = Astro.props;
   const out: V3 = [0, 0, 0];
   const BUCKETS = 5;
 
-  canvases.forEach((canvas) => {
+  const setup = (canvas: HTMLCanvasElement) => {
     const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
@@ -260,6 +259,7 @@ const { class: className = '' } = Astro.props;
     };
 
     const loop = (now: number) => {
+      if (!canvas.isConnected) return dispose();
       raf = requestAnimationFrame(loop);
       // 30 fps is plenty for a slow spin and halves the cost.
       if (now - last < 33 || !visible || document.hidden) return;
@@ -275,16 +275,44 @@ const { class: className = '' } = Astro.props;
       else raf = requestAnimationFrame(loop);
     };
 
-    new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
+    const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     let resizeTimer = 0;
-    new ResizeObserver(() => {
+    const ro = new ResizeObserver(() => {
       clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(start, 120);
-    }).observe(canvas);
-    new MutationObserver(() => {
+    });
+    const mo = new MutationObserver(() => {
       readTheme();
       if (reduceMotion.matches) draw(false);
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
-    reduceMotion.addEventListener('change', start);
-  });
+    });
+    const onMotionChange = () => start();
+
+    // Called once the canvas has been swapped out of the page (client-side navigation).
+    function dispose() {
+      cancelAnimationFrame(raf);
+      clearTimeout(resizeTimer);
+      io.disconnect();
+      ro.disconnect();
+      mo.disconnect();
+      reduceMotion.removeEventListener('change', onMotionChange);
+    }
+
+    io.observe(canvas);
+    ro.observe(canvas);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    reduceMotion.addEventListener('change', onMotionChange);
+    start();
+  };
+
+  // <ClientRouter /> swaps pages without reloading them, so this module only runs once.
+  // `astro:page-load` fires on the first load and after every navigation.
+  const init = () => {
+    document.querySelectorAll<HTMLCanvasElement>('canvas[data-globe]').forEach((canvas) => {
+      if (canvas.dataset.ready) return;
+      canvas.dataset.ready = '1';
+      setup(canvas);
+    });
+  };
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>

@@ -228,66 +228,80 @@ const linkClass =
 </style>
 
 <script>
-  // Reading progress bar.
-  const bar = document.getElementById('docs-progress');
-  if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const update = () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
-    };
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
-  }
+  // <ClientRouter /> swaps pages without reloading them, so this runs after every
+  // navigation (`astro:page-load`) and removes its listeners before the next swap.
+  let controller = new AbortController();
+  document.addEventListener('astro:before-swap', () => controller.abort());
 
-  // Copy buttons on code blocks.
-  document.querySelectorAll<HTMLPreElement>('article .prose pre').forEach((pre) => {
-    const wrapper = document.createElement('div');
-    wrapper.className = 'docs-pre relative';
-    pre.parentNode?.insertBefore(wrapper, pre);
-    wrapper.appendChild(pre);
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'docs-copy';
-    button.textContent = 'Copy';
-    button.setAttribute('aria-label', 'Copy code to clipboard');
-    button.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
-        button.textContent = 'Copied';
-      } catch {
-        button.textContent = 'Press Ctrl+C';
-      }
-      setTimeout(() => (button.textContent = 'Copy'), 1800);
-    });
-    wrapper.appendChild(button);
-  });
-
-  // Search: Pagefind is generated at build time, so it is absent in `astro dev`.
-  (async () => {
-    const container = document.getElementById('docs-search');
-    // The search index only exists in a built site, so skip it under `astro dev`.
-    if (!container || import.meta.env.DEV) return;
-    try {
-      const base = '/pagefind/';
-      const head = await fetch(base + 'pagefind-ui.js', { method: 'HEAD' });
-      if (!head.ok) return;
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = base + 'pagefind-ui.css';
-      document.head.appendChild(link);
-      await new Promise<void>((resolve, reject) => {
-        const script = document.createElement('script');
-        script.src = base + 'pagefind-ui.js';
-        script.onload = () => resolve();
-        script.onerror = () => reject(new Error('pagefind'));
-        document.head.appendChild(script);
-      });
-      container.hidden = false;
-      // @ts-expect-error PagefindUI is defined by the script above
-      new window.PagefindUI({ element: '#docs-search', showSubResults: true, showImages: false });
-    } catch {
-      container.hidden = true;
+  const init = () => {
+    controller = new AbortController();
+    // Reading progress bar.
+    const bar = document.getElementById('docs-progress');
+    if (bar && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const update = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+      window.addEventListener('scroll', update, { passive: true, signal: controller.signal });
+      window.addEventListener('resize', update, { signal: controller.signal });
+      update();
     }
-  })();
+
+    // Copy buttons on code blocks.
+    document.querySelectorAll<HTMLPreElement>('article .prose pre:not([data-copy-ready])').forEach((pre) => {
+      pre.dataset.copyReady = '1';
+      const wrapper = document.createElement('div');
+      wrapper.className = 'docs-pre relative';
+      pre.parentNode?.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'docs-copy';
+      button.textContent = 'Copy';
+      button.setAttribute('aria-label', 'Copy code to clipboard');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(pre.innerText.replace(/\n$/, ''));
+          button.textContent = 'Copied';
+        } catch {
+          button.textContent = 'Press Ctrl+C';
+        }
+        setTimeout(() => (button.textContent = 'Copy'), 1800);
+      });
+      wrapper.appendChild(button);
+    });
+
+    // Search: Pagefind is generated at build time, so it is absent in `astro dev`.
+    (async () => {
+      const container = document.getElementById('docs-search');
+      // The search index only exists in a built site, so skip it under `astro dev`.
+      if (!container || import.meta.env.DEV) return;
+      try {
+        const base = '/pagefind/';
+        // Load the search UI once; later navigations reuse it.
+        if (!(window as unknown as { PagefindUI?: unknown }).PagefindUI) {
+          const head = await fetch(base + 'pagefind-ui.js', { method: 'HEAD' });
+          if (!head.ok) return;
+          const link = document.createElement('link');
+          link.rel = 'stylesheet';
+          link.href = base + 'pagefind-ui.css';
+          document.head.appendChild(link);
+          await new Promise<void>((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = base + 'pagefind-ui.js';
+            script.onload = () => resolve();
+            script.onerror = () => reject(new Error('pagefind'));
+            document.head.appendChild(script);
+          });
+        }
+        container.hidden = false;
+        // @ts-expect-error PagefindUI is defined by the script above
+        new window.PagefindUI({ element: '#docs-search', showSubResults: true, showImages: false });
+      } catch {
+        container.hidden = true;
+      }
+    })();
+  };
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>

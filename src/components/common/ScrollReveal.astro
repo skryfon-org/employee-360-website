@@ -50,15 +50,22 @@
 
 <script>
   (window as unknown as { __revealReady?: boolean }).__revealReady = true;
-  const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  if (reduce || !('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('is-visible'));
-  } else {
+  // <ClientRouter /> swaps pages without reloading them, so this must run again after
+  // every navigation (`astro:page-load`), otherwise the new page's content stays hidden.
+  const init = () => {
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]:not([data-reveal-init])');
+    if (!items.length) return;
+    if (reduce.matches || !('IntersectionObserver' in window)) {
+      items.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
+    document.documentElement.classList.add('js-reveal');
     // Stagger siblings that share a parent.
     const seen = new Map<Element, number>();
     items.forEach((el) => {
+      el.dataset.revealInit = '1';
       const parent = el.parentElement as Element;
       const n = seen.get(parent) ?? 0;
       seen.set(parent, n + 1);
@@ -76,5 +83,7 @@
       { threshold: 0.15, rootMargin: '0px 0px -6% 0px' }
     );
     items.forEach((el) => io.observe(el));
-  }
+  };
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>
