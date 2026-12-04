@@ -98,7 +98,7 @@ Use Inter throughout the website.
 
 | Element      | Desktop Size | Mobile Size |
 | ------------ | -----------: | ----------: |
-| Hero Heading |         64px |        40px |
+| Hero Heading |         56px |        36px |
 | H1           |         48px |        36px |
 | H2           |         36px |        28px |
 | H3           |         24px |        22px |

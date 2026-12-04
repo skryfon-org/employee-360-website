@@ -1,0 +1,134 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+
+const metadata = {
+  title: 'Contributing',
+  description: 'Set up Employee360 locally, run its checks, and learn how to submit a contribution.',
+};
+---
+
+<Layout metadata={metadata}>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-16 lg:py-20">
+    <div class="max-w-3xl">
+      <p class="mb-3 text-sm font-semibold uppercase tracking-wide text-link">Open source</p>
+      <h1 class="mb-4 text-4xl font-bold tracking-tight text-heading sm:text-5xl">Contributing</h1>
+      <p class="text-lg leading-relaxed text-muted">
+        Contributions are welcome. Before beginning a larger change, such as a new module, schema change, or new
+        dependency, open an issue to agree on scope. Read the full
+        <a
+          class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          href="https://github.com/skryfon-org/employee-360/blob/main/CONTRIBUTING.md">contribution guide</a
+        >
+        and follow the
+        <a
+          class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          href="https://github.com/skryfon-org/employee-360/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a
+        >.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 border-t border-border pt-8 lg:grid-cols-2 lg:gap-10">
+      <section aria-labelledby="setup-heading">
+        <h2 id="setup-heading" class="mb-4 text-2xl font-bold tracking-tight text-heading">Local setup</h2>
+        <p class="mb-4 leading-relaxed text-muted">
+          You’ll need Go 1.26 or newer, Node.js 24 with pnpm 11, and Docker Compose or Podman. Enable Corepack to use
+          the pnpm version pinned in the repository.
+        </p>
+        <ol class="mb-4 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
+          <li>
+            Fork the repository, then clone your fork with
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5 text-sm"
+              >git clone https://github.com/&lt;your-github-username&gt;/employee-360.git</code
+            >
+            and enter the `employee-360` directory.
+          </li>
+          <li>
+            Copy `.env.example` to `.env`, and copy `clients/admin/.env.example` and `clients/employee/.env.example` to
+            their matching `.env` files. Set `BOOTSTRAP_SUPER_ADMIN_PASSWORD` in the root `.env` file.
+          </li>
+          <li>Start Postgres and Mailpit, install dependencies, apply migrations, and create the bootstrap admin.</li>
+        </ol>
+        <ul class="space-y-2 text-sm leading-relaxed text-muted">
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">corepack enable</code> enables the pinned pnpm version.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">docker compose up -d postgres mailpit</code> starts local
+            dependencies.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">make bootstrap</code> installs frontend and backend dependencies.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">make migrate</code> applies database migrations.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">make bootstrap-admin</code> creates the system tenant,
+            roles, and super admin.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5">make dev</code> starts the API, worker, and both portals.
+          </li>
+        </ul>
+        <p class="mt-4 leading-relaxed text-muted">
+          See the
+          <a
+            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            href="https://github.com/skryfon-org/employee-360/blob/main/README.md">README</a
+          >
+          for local URLs and the
+          <a
+            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            href="https://github.com/skryfon-org/employee-360/blob/main/docs/configuration.md">configuration guide</a
+          >
+          for environment settings.
+        </p>
+      </section>
+
+      <section aria-labelledby="checks-heading">
+        <h2 id="checks-heading" class="mb-4 text-2xl font-bold tracking-tight text-heading">Checks and tests</h2>
+        <p class="mb-4 leading-relaxed text-muted">
+          Run the relevant checks for the code you changed. Backend integration tests require a live PostgreSQL database
+          and create a separate test database.
+        </p>
+        <ul class="space-y-3 leading-relaxed text-muted">
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5 text-sm">make test-backend</code> runs Go unit tests without
+            a database.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5 text-sm">make test-backend-integration</code> runs Go integration
+            tests with PostgreSQL.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5 text-sm">make check-backend</code> runs backend CI checks,
+            including integration tests.
+          </li>
+          <li>
+            <code class="rounded bg-surface-elevated px-1.5 py-0.5 text-sm">make check-clients</code> runs client lint, typecheck,
+            tests, and builds.
+          </li>
+        </ul>
+        <p class="mt-5 leading-relaxed text-muted">
+          Create a branch from `main` using a type and short slug, such as `feat/leave-carry-over` or `fix/otp-expiry`.
+          Keep each pull request focused, include tests, and update documentation when behavior changes. Commits require
+          DCO sign-off; for example:
+        </p>
+        <pre
+          class="mt-4 overflow-x-auto rounded-lg border border-border bg-surface-elevated p-4 text-sm leading-relaxed text-default"><code>git commit -s -m "Holidays: add ICS export"</code></pre>
+        <p class="mt-4 leading-relaxed text-muted">
+          Submit your pull request against `main` using the repository
+          <a
+            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            href="https://github.com/skryfon-org/employee-360/blob/main/.github/pull_request_template.md"
+            >pull request template</a
+          >. See the full guide for review requirements. Report security issues using the
+          <a
+            class="font-semibold text-link underline underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            href="https://github.com/skryfon-org/employee-360/blob/main/SECURITY.md">security policy</a
+          >, not a public issue.
+        </p>
+      </section>
+    </div>
+  </section>
+</Layout>

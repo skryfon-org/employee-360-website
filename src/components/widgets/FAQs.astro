@@ -64,11 +64,11 @@ const faqSchema = schema
             name={groupName}
             open={index === defaultOpen}
           >
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-3 py-4 outline-offset-4 [&::-webkit-details-marker]:hidden">
               {itemTitle && <h3 class="text-lg font-semibold text-heading md:text-xl">{itemTitle}</h3>}
               <Icon
                 name={icon || 'tabler:chevron-down'}
-                class="h-6 w-6 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
+                class="h-5 w-5 shrink-0 text-primary transition-transform duration-200 group-open:rotate-180"
               />
             </summary>
             <div class="pb-5 pr-10 rtl:pr-0 rtl:pl-10">

@@ -8,6 +8,7 @@ export const headerData = {
     { text: 'Features', href: getPermalink('/#features') },
     { text: 'Product', href: getPermalink('/#product') },
     { text: 'FAQ', href: getPermalink('/#faqs') },
+    { text: 'About', href: getPermalink('/about') },
   ],
   actions: [{ variant: 'primary' as const, text: 'Explore GitHub', href: repositoryReadmeUrl, target: '_blank' }],
 };
@@ -20,6 +21,9 @@ export const footerData = {
         { text: 'Features', href: getPermalink('/#features') },
         { text: 'Product', href: getPermalink('/#product') },
         { text: 'FAQ', href: getPermalink('/#faqs') },
+        { text: 'About', href: getPermalink('/about') },
+        { text: 'Changelog', href: getPermalink('/changelog') },
+        { text: 'Contributing', href: getPermalink('/contributing') },
         { text: 'Get Started', href: repositoryReadmeUrl },
       ],
     },
@@ -29,5 +33,5 @@ export const footerData = {
     { text: 'Privacy Policy', href: getPermalink('/privacy') },
   ],
   socialLinks: [{ ariaLabel: 'Employee360 on GitHub', icon: 'tabler:brand-github', href: repositoryUrl }],
-  footNote: 'Employee360',
+  footNote: 'Employee360 · Product version: v0.1.1',
 };
