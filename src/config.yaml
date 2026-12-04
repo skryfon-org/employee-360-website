@@ -1,6 +1,6 @@
 site:
   name: Employee360
-  site: 'https://astrowind.vercel.app'
+  site: 'https://employee360.skryfonlabs.com'
   base: '/'
   trailingSlash: false
 
