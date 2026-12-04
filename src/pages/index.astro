@@ -56,21 +56,21 @@ const productImages = [
 
 <PageLayout metadata={metadata}>
   <!-- 1. Hero -->
-  <section class="relative overflow-hidden">
+  <section class="relative overflow-hidden lg:flex lg:min-h-[calc(100svh-4.5rem)] lg:items-center">
     <div
       aria-hidden="true"
       class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(20,184,166,0.13),_transparent_48%)]"
     >
     </div>
     <div
-      class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:py-16 lg:grid-cols-2 lg:gap-10 lg:py-20"
+      class="relative mx-auto grid max-w-7xl items-center gap-8 px-6 py-12 sm:px-10 lg:px-16 md:py-16 lg:w-full lg:grid-cols-2 lg:gap-10 lg:py-8"
     >
       <div class="max-w-2xl">
         <p class="mb-3 text-sm font-semibold uppercase tracking-[0.16em] text-primary">
           Open-source workforce platform
         </p>
         <h1
-          class="text-balance font-heading text-4xl font-bold leading-tight tracking-tight text-heading sm:text-[2.75rem] lg:text-[3.5rem]"
+          class="text-balance font-heading text-4xl font-bold leading-tight tracking-tight text-heading sm:text-[2.75rem] lg:text-[3.25rem]"
         >
           Employee operations, <span class="text-primary">in one place.</span>
         </h1>
@@ -110,7 +110,7 @@ const productImages = [
           height="1800"
           fetchpriority="high"
           decoding="async"
-          class="block h-auto w-full rounded-xl"
+          class="mx-auto block h-auto w-full rounded-xl lg:max-h-[calc(100svh-12rem)] lg:object-contain"
         />
         <figcaption class="px-3 pb-2 pt-2.5 text-sm font-medium text-muted">
           A view of the Employee360 admin interface
@@ -171,7 +171,7 @@ const productImages = [
 
   <!-- 5. Benefits -->
   <section class="border-y border-border bg-surface">
-    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20">
+    <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-16 md:py-20">
       <div class="mx-auto max-w-3xl text-center">
         <p class="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Designed for ownership</p>
         <h2 class="mt-3 text-balance font-heading text-3xl font-bold tracking-tight text-heading sm:text-4xl">
@@ -203,7 +203,7 @@ const productImages = [
   </section>
 
   <!-- 6. Open-source section -->
-  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20">
+  <section class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-16 md:py-20">
     <div
       class="grid items-center gap-6 rounded-2xl border border-border bg-surface p-5 sm:p-8 md:grid-cols-[1fr_auto] md:p-10"
     >

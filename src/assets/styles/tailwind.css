@@ -179,3 +179,8 @@ footer :is(a, button):focus-visible {
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
 }
+
+/* Slightly smaller overall scale: all rem-based text and spacing shrink together. */
+html {
+  font-size: 97.5%;
+}
