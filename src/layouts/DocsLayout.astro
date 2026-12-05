@@ -275,7 +275,14 @@ const linkClass =
     (async () => {
       const container = document.getElementById('docs-search');
       // The search index only exists in a built site, so skip it under `astro dev`.
-      if (!container || import.meta.env.DEV) return;
+      if (
+        !container ||
+        import.meta.env.DEV ||
+        container.dataset.pagefindLoading === 'true' ||
+        container.dataset.pagefindReady === 'true'
+      )
+        return;
+      container.dataset.pagefindLoading = 'true';
       try {
         const base = '/pagefind/';
         // Load the search UI once; later navigations reuse it.
@@ -297,8 +304,11 @@ const linkClass =
         container.hidden = false;
         // @ts-expect-error PagefindUI is defined by the script above
         new window.PagefindUI({ element: '#docs-search', showSubResults: true, showImages: false });
+        container.dataset.pagefindReady = 'true';
       } catch {
         container.hidden = true;
+      } finally {
+        delete container.dataset.pagefindLoading;
       }
     })();
   };
