@@ -8,7 +8,8 @@ import Globe from '~/components/ui/Globe.astro';
 import EmployeeWorking from '~/components/ui/EmployeeWorking.astro';
 import ProductShowcase from '~/components/widgets/ProductShowcase.astro';
 
-const repositoryReadme = 'https://github.com/skryfon-org/employee-360/blob/main/README.md';
+const repositoryUrl = 'https://github.com/skryfon-org/employee-360';
+const quickStartUrl = '/docs/quick-start';
 
 const metadata = {
   title: 'Employee360 | Open-source employee platform',
@@ -88,7 +89,7 @@ const productImages = [
         <div data-reveal class="mt-6 flex max-w-md flex-col gap-3 sm:flex-row">
           <Button
             variant="primary"
-            href={repositoryReadme}
+            href={repositoryUrl}
             target="_blank"
             class="min-h-11 justify-center px-5 text-base font-semibold"
           >
@@ -96,16 +97,12 @@ const productImages = [
           </Button>
           <Button
             variant="secondary"
-            href={repositoryReadme}
-            target="_blank"
+            href={quickStartUrl}
             class="min-h-11 justify-center px-5 text-base font-semibold"
           >
             Get Started
           </Button>
         </div>
-        <p class="mt-3 text-sm text-muted">
-          Read the project overview and setup instructions in the repository README.
-        </p>
       </div>
       <figure
         data-reveal="scale"
@@ -156,7 +153,7 @@ const productImages = [
     id="features"
     tagline="Product capabilities"
     title="What is in Employee360 today"
-    subtitle="The project is in early v0.x development. These labels reflect the current status published in the repository README."
+    subtitle="The project is in early v0.x development. These labels reflect its current development status."
     columns={2}
     items={[
       {
@@ -238,7 +235,7 @@ const productImages = [
       </div>
       <Button
         variant="secondary"
-        href={repositoryReadme}
+        href={repositoryUrl}
         target="_blank"
         class="min-h-11 justify-center px-5 font-semibold">Explore GitHub</Button
       >
@@ -250,7 +247,6 @@ const productImages = [
     id="faqs"
     tagline="FAQ"
     title="Frequently asked questions"
-    subtitle="Answers reflect the current project README."
     schema
     items={[
       {
@@ -261,17 +257,16 @@ const productImages = [
       {
         title: 'Which parts are available now?',
         description:
-          'The README marks authentication and onboarding, organisation management, and the holiday calendar as shipped. Employee profiles, leave management, work status, projects, and dashboards are in progress. The project is early v0.x and APIs or schemas may change between minor versions.',
+          'Authentication and onboarding, organisation management, and the holiday calendar are available. Employee profiles, leave management, work status, projects, and dashboards are in progress. The project is early v0.x and APIs or schemas may change between minor versions.',
       },
       {
         title: 'Can I host it myself?',
         description:
-          'Yes. The project documents self-hosting with Docker Compose or rootless Podman. See the README and linked self-hosting guide for setup details.',
+          'Yes. The project supports self-hosting with Docker Compose or rootless Podman. The self-hosting guide covers setup details.',
       },
       {
         title: 'How do I get started or contribute?',
-        description:
-          'Open the official repository README for prerequisites and setup steps. The repository also links to its contribution instructions.',
+        description: 'The repository provides prerequisites, setup steps, and contribution instructions.',
       },
     ]}
   />
@@ -283,8 +278,8 @@ const productImages = [
     title="Explore Employee360 on GitHub"
     subtitle="Read the project overview, check its current development status, and follow the setup instructions."
     actions={[
-      { variant: 'primary', text: 'Explore GitHub', href: repositoryReadme, target: '_blank' },
-      { variant: 'secondary', text: 'Get Started', href: repositoryReadme, target: '_blank' },
+      { variant: 'primary', text: 'Explore GitHub', href: repositoryUrl, target: '_blank' },
+      { variant: 'secondary', text: 'Get Started', href: quickStartUrl },
     ]}
   />
 </PageLayout>
