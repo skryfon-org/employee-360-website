@@ -45,6 +45,7 @@ const {
         container: 'mb-0 md:mb-0',
         title: `text-3xl md:text-[2rem] font-bold tracking-tighter mb-3 font-heading ${layout === 'banner' ? 'text-white' : ''}`,
         subtitle: layout === 'banner' ? 'text-lg text-white' : 'text-lg text-muted dark:text-slate-400',
+        tagline: layout === 'banner' ? 'text-white dark:text-blue-200' : '',
         ...((classes?.headline as Record<string, string>) ?? {}),
       }}
     />
