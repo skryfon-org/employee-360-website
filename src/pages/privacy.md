@@ -184,6 +184,17 @@ You are advised to review this Privacy Policy periodically for any changes. Chan
 
 If you have any questions about this Privacy Policy, You can contact us:
 
-- By email: [Contact email]
-- By phone: [Contact phone]
-- By mail: [Company address]
+<div class="legal-contact-list" aria-label="Contact information">
+  <div class="legal-contact-row legal-contact-address">
+    <svg class="legal-contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+    <span>4263, Anjikathu Rd, CSEZ,<br />Chettithukara, Kakkanad,<br />Kochi, Kerala, India</span>
+  </div>
+  <div class="legal-contact-row">
+    <svg class="legal-contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    <a href="mailto:info@skryfon.com">info@skryfon.com</a>
+  </div>
+  <div class="legal-contact-row">
+    <svg class="legal-contact-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z"/></svg>
+    <a href="tel:+918281551833">+91 (8281) 551833</a>
+  </div>
+</div>
